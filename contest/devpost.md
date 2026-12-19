@@ -1,6 +1,6 @@
 # Devpost text draft — Recalled?
 
-Deployed 2026-11-23. Numbers verified 2026-11-23 from the repository; re-run `node tests/eval.mjs` before submitting.
+Deployed 2026-11-23. Numbers verified 2026-11-23 from the repository (evaluation table: 2026-12-19); re-run `node tests/eval.mjs` before submitting.
 
 ## Tagline
 
@@ -38,12 +38,12 @@ Measured on the index, not claimed:
 | Test | Result |
 |---|---|
 | Every notice of 1 million units or more, queried by brand and the first words of the product name | 61 of 62 in the top 5 |
-| 50 queries with a listed model number, typed loosely | 50/50 likely |
-| 25 queries for notices that list no model | 25/25 in the top 3 |
-| 25 queries with a model the notice does not list | 25/25 not "likely" |
+| Every listed model number, typed loosely | 2,998/3,026 likely (99.1%) |
+| Every notice that lists no model, by brand and product | 1,462/1,569 in the top 3 (93.2%) |
+| A model the notice does not list | 425/426 not "likely" (99.8%) |
 | 25 made-up brands | 25/25 "no match found" |
 
-The last four sets are built from the notices themselves, not typed by real people, and I changed two test definitions after the first run (117/125). The README says exactly what changed.
+The last four sets are built from the notices themselves, not typed by real people, and I changed two test definitions after the first run (117/125, on a smaller sample). The README says exactly what changed.
 
 ## What we learned
 

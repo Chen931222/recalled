@@ -25,17 +25,17 @@ The CPSC API leaves its model field empty, so model numbers are read out of each
 
 ## Measured
 
-`node tests/eval.mjs`: 125 synthetic queries built from the notices, plus every notice of 1 million units or more.
+`node tests/eval.mjs`: synthetic queries built from every CPSC notice in the index that names a brand and a product, 25 made-up brands, and every notice of 1 million units or more. Measured 2026-12-19 on the index built 2026-11-29.
 
 | Set | Result |
 |---|---|
-| Brand + product + a listed model, typed loosely | 50/50 likely, on the right notice or one listing the same model |
-| Brand + product, notice lists no model | 25/25 in the top 3 |
-| Same brand + product, model not in the notice | 25/25 not "likely" for that notice |
+| Brand + product + a listed model, typed loosely | 2,998/3,026 (99.1%) likely, on the right notice or one listing the same model |
+| Brand + product, notice lists no model | 1,462/1,569 (93.2%) in the top 3 |
+| Same brand + product, model not in the notice | 425/426 (99.8%) not "likely" for that notice |
 | Brands not in any notice | 25/25 "none" |
 | Every notice of 1 million units or more: shortest brand + first five words of the product | 61/62 in the top 5 (missed: Peg Perego Venezia and Pliko-P3 strollers, because "Pliko-P3" reads as a model number the notice does not list) |
 
-Limits of this measurement: the queries are built from the notices, not typed by real people. The first run scored 117/125. I then changed the matcher (14-digit codes count as UPCs; "2-in-1" is not a model) and also changed two test definitions after seeing the failures (a match to another notice listing the same model counts as right; negatives skip notices whose product name contains a model). Treat 125/125 as "fits its own test set", not as accuracy on real listings.
+Limits of this measurement: the queries are built from the notices, not typed by real people. The first run scored 117/125. I then changed the matcher (14-digit codes count as UPCs; "2-in-1" is not a model) and also changed two test definitions after seeing the failures (a match to another notice listing the same model counts as right; negatives skip notices whose product name contains a model). Until 2026-12-19 the first three rows were samples of 50, 25 and 25 notices, reported here as 50/50, 25/25 and 25/25. The samples were redrawn whenever the index changed, and the 25/25 was a lucky draw: over all 1,569 notices without a model the matcher finds 93.2%. The matcher itself did not change. Treat these numbers as "fits its own test set", not as accuracy on real listings.
 
 The first index kept only 1,138 notices and missed the 2019 Rock 'n Play recall (4.7 million sleepers) and the 2021 Boppy lounger recall (3.3 million): the filter wanted the word "infant" or "baby" in the description, and those notices put it only in the hazard. Spot checks found it; the filter now reads the hazards too, and the 1-million-unit set was added afterwards so a miss like that shows up as a number.
 
