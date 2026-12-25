@@ -1,12 +1,12 @@
 {
- "built": "2026-12-24T16:28:19+00:00",
+ "built": "2026-12-25T16:33:22+00:00",
  "counts": {
   "CPSC": 2008,
-  "Health Canada": 1340
+  "Health Canada": 1343
  },
  "with_model_numbers": 436,
  "with_upcs": 61,
- "newest": "2026-12-21",
+ "newest": "2026-12-24",
  "sources": [
   {
    "name": "U.S. Consumer Product Safety Commission, Recalls API",
